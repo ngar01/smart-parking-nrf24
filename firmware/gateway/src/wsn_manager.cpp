@@ -19,7 +19,7 @@ bool WSNManager::begin() {
     _radio.setDataRate(NRF_DATA_RATE);
     _radio.setPALevel(NRF_PA_LEVEL);
     _radio.setPayloadSize(sizeof(WSN_Message));
-    _radio.enableCRC();
+    _radio.setCRCLength(RF24_CRC_16);
 
     // Ouvrir un pipe d'écoute par slot
     for (uint8_t i = 0; i < MAX_SLOTS; i++) {
